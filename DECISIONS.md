@@ -1,0 +1,26 @@
+# Decisions: caii.ki.se landing page
+
+Dated, append-only.
+
+## 2026-10-25: Landing page leaves the RAG VM
+
+The page was served by Caddy on the RAG's VM (`vm-rag-caii`), so pausing
+the RAG (until December 2026) would take caii.ki.se down, and every future
+project would depend on that VM. Moved to Azure Static Web Apps, Free tier
+(`swa-landing-caii`, `rg-landing-caii`, West Europe; SWA has no Sweden
+Central region), in this separate repo. Page content unchanged. Security
+headers in `site/staticwebapp.config.json`. Convention: static content as
+paths here; every application on its own `<name>.caii.ki.se` with its own
+hosting. Registering the `Microsoft.Web` provider was needed first. The
+old, unused Azure DNS zone for caii.ki.se in `rg-rag-caii` was deleted.
+
+## 2026-10-26: Custom domain live
+
+TXT validation was impossible (caii.ki.se already had a CNAME, which
+allows no other records), so KI IT first repointed the CNAME to
+`salmon-grass-0f289f103.2.azurestaticapps.net`, then the domain was bound
+with CNAME validation. Ready in about 5 minutes; Azure-managed certificate
+(GeoTrust, renewed automatically). Verified: 200 over HTTPS, content
+identical to `site/index.html`, headers present, HTTP redirects to HTTPS.
+The first request hit an edge node without the new certificate for a
+moment; harmless.

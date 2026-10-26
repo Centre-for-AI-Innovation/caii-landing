@@ -33,6 +33,11 @@ repo, or downtime can affect this page.
 
 ## Current projects
 
-| Subdomain | Project | Repo | Hosting |
-|---|---|---|---|
-| rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` |
+| Subdomain | Project | Repo | Hosting | Status (2026-10-26) |
+|---|---|---|---|---|
+| caii.ki.se | This landing page | `../caii-landing` | Static Web App `swa-landing-caii`, `rg-landing-caii` | Live |
+| n8n.caii.ki.se | n8n workflow automation with AI models | `../n8n-azure` | VM `vm-n8n-caii`, `rg-n8n-caii` | Live, Entra-gated (`GRP_CAII_N8N`) |
+| rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` | Paused until December 2026 (VM deallocated) |
+
+Each new app: its own repo, its own resource group, its own
+`<name>.caii.ki.se` CNAME from KI IT (ticket in Swedish), and a row here.
