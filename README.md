@@ -10,6 +10,8 @@ repo, or downtime can affect this page.
 
 - Azure Static Web Apps, Free tier: `swa-landing-caii` in resource group
   `rg-landing-caii`, subscription `cns-rosveb-prod`, region West Europe.
+- Public URL: https://caii.ki.se (KI's DNS has a CNAME to the default
+  hostname; custom domain bound with CNAME validation on 2026-10-26).
 - Default hostname: https://salmon-grass-0f289f103.2.azurestaticapps.net
 - TLS is managed by Azure, no renewal work.
 
