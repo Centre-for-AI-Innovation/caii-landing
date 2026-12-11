@@ -71,7 +71,7 @@ The Free tier allows 3 preview environments at once; close stale PRs.
 | caii.ki.se | This landing page | `Centre-for-AI-Innovation/caii-landing` | Static Web App `swa-landing-caii`, `rg-landing-caii` | Live |
 | n8n.caii.ki.se | n8n workflow automation with AI models | `../n8n-azure` | VM `vm-n8n-caii`, `rg-n8n-caii` | Paused (VM deallocated); Entra-gated (`GRP_CAII_N8N`) when running |
 | rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` | Paused for all of 2027 (VM deallocated) |
-| data.caii.ki.se (proposed) | data @ caii, with a small backend; specs open. Managed by Tomas McKenna | Not yet created | Not decided | Planned |
+| data.caii.ki.se (proposed) | data @ caii: portal to open data only, small backend; specs open. Managed by Tomas McKenna | Not yet created | Not decided | Planned |
 
 Each new app: its own repo, its own resource group, its own
 `<name>.caii.ki.se` CNAME from KI IT (ticket in Swedish), and a row here.

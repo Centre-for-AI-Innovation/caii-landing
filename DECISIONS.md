@@ -48,3 +48,12 @@ application, not a page here: its own repo, resource group, hosting and
 lifecycle, proposed at `data.caii.ki.se` (CNAME via KI IT once the
 hosting exists). Tomas McKenna manages and develops it. Specs, hosting
 and data classification are still open; this repo only links to it.
+
+## 2026-12-11: data @ caii is open data only
+
+The portal publishes open data only: no personal data, and nothing
+pseudonymised (pseudonymised data is still personal data under GDPR).
+That removes the Sweden Central requirement, so the same region and
+services as this page (for example Static Web Apps Standard with an
+integrated API) are possible. Hosting is still to be decided with the
+specs.
