@@ -40,3 +40,11 @@ Contributor on the `swa-landing-caii` resource failed: the group
 `Az_cns-rosveb-prod_Contributor` holds Role Based Access Control
 Administrator with an ABAC condition listing 131 assignable roles, none
 of which covers Static Web Apps. That assignment goes through KI IT.
+
+## 2026-12-11: data @ caii planned as its own app
+
+"data @ caii" will have a backend, so under the layout rules it is an
+application, not a page here: its own repo, resource group, hosting and
+lifecycle, proposed at `data.caii.ki.se` (CNAME via KI IT once the
+hosting exists). Tomas McKenna manages and develops it. Specs, hosting
+and data classification are still open; this repo only links to it.
