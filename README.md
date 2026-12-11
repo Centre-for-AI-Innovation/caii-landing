@@ -23,7 +23,7 @@ repo, or downtime can affect this page.
 - Applications never live here. Each gets its own subdomain,
   `<name>.caii.ki.se`, with its own hosting, auth and lifecycle (one CNAME
   per app in KI's DNS, via KI IT). This page only links to them, and is
-  the place to show an app's status (e.g. "paused for 2027").
+  the place to show an app's status (e.g. "paused").
 - Keep it free of personal data: content is served from West Europe.
 
 ## Working on the site
@@ -70,7 +70,7 @@ The Free tier allows 3 preview environments at once; close stale PRs.
 |---|---|---|---|---|
 | caii.ki.se | This landing page | `Centre-for-AI-Innovation/caii-landing` | Static Web App `swa-landing-caii`, `rg-landing-caii` | Live |
 | n8n.caii.ki.se | n8n workflow automation with AI models | `../n8n-azure` | VM `vm-n8n-caii`, `rg-n8n-caii` | Paused (VM deallocated); Entra-gated (`GRP_CAII_N8N`) when running |
-| rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` | Paused for all of 2027 (VM deallocated) |
+| rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` | Paused indefinitely (VM deallocated); no restart plan, may be retired |
 | data.caii.ki.se (proposed) | data @ caii: portal to open data only, small backend; specs open. Managed by Tomas McKenna | Not yet created | Not decided | Planned |
 
 Each new app: its own repo, its own resource group, its own
