@@ -35,5 +35,8 @@ environment. Public repo, because the org's Free plan cannot protect
 branches on private repos and the content is public anyway; the
 deployment token is only in a repo secret. Ruleset on `main`: PRs only,
 preview deploy must pass, no required approval (two people, low-risk
-page). Azure: both maintainers get Contributor on the `swa-landing-caii`
-resource only; content changes need no Azure access at all.
+page). Azure: content changes need no Azure access at all. Giving Tomas
+Contributor on the `swa-landing-caii` resource failed: the group
+`Az_cns-rosveb-prod_Contributor` holds Role Based Access Control
+Administrator with an ABAC condition listing 131 assignable roles, none
+of which covers Static Web Apps. That assignment goes through KI IT.

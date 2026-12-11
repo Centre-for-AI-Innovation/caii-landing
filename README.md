@@ -56,10 +56,12 @@ The Free tier allows 3 preview environments at once; close stale PRs.
 
 - GitHub: maintainers have Write on the repo; org admins can bypass the
   `main` ruleset only by merging a PR, never by pushing directly.
-- Azure: maintainers have Contributor on the `swa-landing-caii` resource
-  only (not the resource group or subscription). Content changes never
-  need Azure access; it is for settings, custom domains and token
-  rotation.
+- Azure: content changes never need Azure access. Settings, custom
+  domains and token rotation need write access to `swa-landing-caii`:
+  Robert has it through the PIM role [KI] Landing Zone Contributor on
+  `cns-rosveb-prod`. KI's delegated RBAC admin role cannot grant
+  Contributor (an ABAC condition limits it to a fixed list of roles), so
+  giving Tomas Contributor on the resource is a request to KI IT.
 - There is no manual deploy path; production is always what is on `main`.
 
 ## Current projects
