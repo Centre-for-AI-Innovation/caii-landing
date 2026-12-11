@@ -24,3 +24,16 @@ with CNAME validation. Ready in about 5 minutes; Azure-managed certificate
 identical to `site/index.html`, headers present, HTTP redirects to HTTPS.
 The first request hit an edge node without the new certificate for a
 moment; harmless.
+
+## 2026-12-11: Shared repo on GitHub, deploys via GitHub Actions
+
+Tomas McKenna joins as a maintainer. Manual SWA CLI deploys from a local
+folder would let two people overwrite each other's work, so the repo moved
+to `Centre-for-AI-Innovation/caii-landing` and `deploy.sh` was removed.
+GitHub Actions deploys `main` to production and each PR to a preview
+environment. Public repo, because the org's Free plan cannot protect
+branches on private repos and the content is public anyway; the
+deployment token is only in a repo secret. Ruleset on `main`: PRs only,
+preview deploy must pass, no required approval (two people, low-risk
+page). Azure: both maintainers get Contributor on the `swa-landing-caii`
+resource only; content changes need no Azure access at all.

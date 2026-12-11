@@ -26,16 +26,47 @@ repo, or downtime can affect this page.
   the place to show an app's status (e.g. "paused until December").
 - Keep it free of personal data: content is served from West Europe.
 
-## Deploy
+## Working on the site
 
-    az login
-    ./deploy.sh
+Source: https://github.com/Centre-for-AI-Innovation/caii-landing
+
+1. Branch from `main`, change files under `site/`, open a pull request.
+2. GitHub Actions deploys the PR to a preview environment and posts its
+   URL as a comment on the PR. Check the page there.
+3. Merge the PR. The merge to `main` deploys to production
+   (https://caii.ki.se) within a minute or two. The preview is removed.
+
+`main` is protected: changes only arrive through pull requests, and the
+preview deploy must succeed before a PR can merge. No approval is
+required, so either of us can merge our own PR.
+
+The Free tier allows 3 preview environments at once; close stale PRs.
+
+## Deploy pipeline and access
+
+- Workflow: `.github/workflows/deploy.yml` (`Azure/static-web-apps-deploy`).
+- The deployment token is stored only in the repo secret
+  `AZURE_STATIC_WEB_APPS_API_TOKEN`. Rotate it if it may have leaked:
+
+      az staticwebapp secrets reset-api-key --subscription cns-rosveb-prod \
+        -g rg-landing-caii -n swa-landing-caii
+      az staticwebapp secrets list --subscription cns-rosveb-prod \
+        -g rg-landing-caii -n swa-landing-caii --query properties.apiKey -o tsv \
+        | gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN -R Centre-for-AI-Innovation/caii-landing
+
+- GitHub: maintainers have Write on the repo; org admins can bypass the
+  `main` ruleset only by merging a PR, never by pushing directly.
+- Azure: maintainers have Contributor on the `swa-landing-caii` resource
+  only (not the resource group or subscription). Content changes never
+  need Azure access; it is for settings, custom domains and token
+  rotation.
+- There is no manual deploy path; production is always what is on `main`.
 
 ## Current projects
 
 | Subdomain | Project | Repo | Hosting | Status (2026-10-26) |
 |---|---|---|---|---|
-| caii.ki.se | This landing page | `../caii-landing` | Static Web App `swa-landing-caii`, `rg-landing-caii` | Live |
+| caii.ki.se | This landing page | `Centre-for-AI-Innovation/caii-landing` | Static Web App `swa-landing-caii`, `rg-landing-caii` | Live |
 | n8n.caii.ki.se | n8n workflow automation with AI models | `../n8n-azure` | VM `vm-n8n-caii`, `rg-n8n-caii` | Live, Entra-gated (`GRP_CAII_N8N`) |
 | rag.caii.ki.se | Landscape intelligence RAG | `../azure_RAG` | VM `vm-rag-caii`, `rg-rag-caii` | Paused until December 2026 (VM deallocated) |
 
