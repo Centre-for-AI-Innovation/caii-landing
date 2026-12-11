@@ -6,8 +6,8 @@ layout rules, deploy and the table of CAII projects; `DECISIONS.md` the
 history. Keep both updated.
 
 Sibling projects (independent, own repos, own hosting): `../n8n-azure`
-(n8n.caii.ki.se) and `../azure_RAG` (rag.caii.ki.se, paused until December
-2026). This repo never hosts an application; it only links to them.
+(n8n.caii.ki.se, paused) and `../azure_RAG` (rag.caii.ki.se, paused for
+all of 2027). This repo never hosts an application; it only links to them.
 
 ## Working rules
 
